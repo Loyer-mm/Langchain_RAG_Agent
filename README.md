@@ -21,8 +21,6 @@
 ```
 Langchain_RAG_Agent/
 ├── app1.py              # 主应用入口 (Streamlit Web UI)
-├── app.py               # 单轮对话版本 (无多轮记忆)
-├── app2.py              # 多轮对话 + 双栏布局版本
 ├── init_chat_model.py   # LLM 与 Embedding 模型初始化
 ├── env_utils.py         # 环境变量检查与依赖校验工具
 ├── .env                 # API 密钥配置文件
@@ -43,12 +41,7 @@ Langchain_RAG_Agent/
 
 ### `app1.py` — 主应用（本项目以该文件为准）
 
-Streamlit Web 应用，提供聊天式交互界面：
-- 基于 `st.chat_message` 的多轮对话 UI
-- 左侧聊天区 + 右侧实时文献推荐区（7:3 布局）
-- 流式输出 Agent 回答，打字机式实时渲染
-- 检索到的文献/新闻在右侧动态展示
-- 通过 `thread_id` 实现多轮对话记忆
+Streamlit Web 应用，提供聊天式交互界面
 
 ### `init_chat_model.py` — 模型初始化
 
