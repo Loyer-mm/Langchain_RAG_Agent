@@ -3,21 +3,25 @@
 
 基于 **Tavily Search + arXiv + RAG + LangChain Agent** 的个人研究助理，支持学术论文检索与网络新闻搜索，提供带来源标注的智能问答服务。
 
-## 🏗️ 项目架构
-
-本项目采用 **双层 Agent 架构**，主 Agent 调用 RAG Agent，RAG Agent 内部统一调度 arXiv 论文检索与 Tavily 网页搜索：
+## 🏗️ 架构设计
 
 ```
-用户输入
-  └─► Main Agent (信息架构师)
-        └─► call_rag_agent (Tool)
-              └─► RAG Agent (学习助手)
-                    └─► unified_rag (Tool)
-                          ├─► arxiv_rag  (论文检索优先)
-                          └─► web_rag    (网页搜索兜底)
+app1.py (Streamlit UI 层)
+   │
+   ▼
+main_agent (主 Agent - 调度层)
+   │
+   ▼
+rag_agent (RAG Agent - 执行层)
+   ├── arXiv 检索 (arxiv_rag.py)
+   │      └── 元数据搜索（标题、摘要、作者、PDF链接）
+   │
+   └── Web 检索 (web_rag.py)
+          └── Tavily 搜索 → 网页抓取 → 向量化 → RAG 生成
 ```
 
 ## 📁 项目结构
+
 
 ```
 Langchain_RAG_Agent/
