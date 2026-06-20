@@ -1,4 +1,5 @@
 # 📚 Web RAG 文献智能体
+> 📚 **系统设计说明**：本项目为课程设计作品，全项目参照 LangChain 1.0 官方文档进行设计与实现，深度实践了 Agent、RAG、向量存储、多源检索等核心模块，旨在系统掌握 LangChain 框架的应用开发流程。
 
 基于 **Tavily Search + arXiv + RAG + LangChain Agent** 的个人研究助理，支持学术论文检索与网络新闻搜索，提供带来源标注的智能问答服务。
 
